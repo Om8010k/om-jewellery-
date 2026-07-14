@@ -1,0 +1,62 @@
+<nav class="sticky top-0 z-50 bg-neutral-900 border-b border-neutral-800">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 md:px-16 py-5">
+
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <svg width="24" height="30" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="text-gold">
+                <path d="M30 0 L52 24 L30 75 L8 24 Z" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8 24 L52 24" stroke="currentColor" stroke-width="1" />
+                <path d="M19 24 L30 0" stroke="currentColor" stroke-width="0.75" />
+                <path d="M41 24 L30 0" stroke="currentColor" stroke-width="0.75" />
+                <circle cx="30" cy="24" r="1.8" fill="currentColor" />
+            </svg>
+            <span class="font-serif text-2xl text-white">Om Jewellery</span>
+        </a>
+
+        <!-- Navigation -->
+        <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-neutral-300">
+            <a href="{% url 'home' %}" class="hover:text-gold">Home</a>
+            <a href="{% url 'collections' %}" class="hover:text-gold">Collections</a>
+            <a href="{% url 'contact' %}" class="hover:text-gold">Contact</a>
+        </div>
+
+        <!-- Search Bar -->
+        <form action="{% url 'collections' %}" method="GET" class="hidden lg:flex items-center">
+            <input type="text" name="search" placeholder="Search Jewellery..." value="{{ request.GET.search }}"
+                class="bg-neutral-800 border border-neutral-700 text-white placeholder-neutral-400 px-4 py-2 rounded-l-full focus:outline-none focus:border-yellow-500 w-56 text-sm">
+
+            <button type="submit"
+                class="bg-yellow-600 hover:bg-yellow-500 text-white px-5 py-2 rounded-r-full text-sm font-semibold transition">
+                Search
+            </button>
+        </form>
+
+        <!-- User Menu -->
+        <div class="flex items-center gap-6 text-xs uppercase tracking-widest text-neutral-300">
+            {% if user.is_authenticated %}
+            <a href="{% url 'wishlist' %}" class="hover:text-gold">Wishlist</a>
+            <a href="{% url 'view_cart' %}" class="relative hover:text-gold">
+                Cart
+                {% if user.cart.items.exists %}
+                <span
+                    class="absolute -top-2 -right-3 bg-gold text-neutral-900 text-[10px] w-4 h-4 rounded-full flex items-center justify-center normal-case font-semibold">
+                    {{ user.cart.items.count }}
+                </span>
+                {% endif %}
+            </a>
+            <span class="text-neutral-500 normal-case">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" class="inline">
+                {% csrf_token %}
+                <button type="submit"
+                    class="hover:text-gold uppercase tracking-widest text-xs bg-transparent border-0 p-0 text-neutral-300 cursor-pointer">Log
+                    Out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="hover:text-gold">Log In</a>
+            <a href="{% url 'signup' %}" class="hover:text-gold">Sign Up</a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>

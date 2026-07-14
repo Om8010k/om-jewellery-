@@ -1,0 +1,57 @@
+{% extends "shop/base.html" %}
+{% block title %}Your Cart | Om Jewellery{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 md:px-16 py-16 bg-neutral-950">
+    <h1 class="font-serif text-3xl mb-12 text-center text-white">Your Cart</h1>
+
+    {% if cart.items.exists %}
+    <div class="space-y-8">
+        {% for item in cart.items.all %}
+        <div class="flex flex-wrap items-center gap-6 border-b border-neutral-800 pb-6">
+            <div class="w-24 h-24 bg-neutral-800 overflow-hidden flex-shrink-0 rounded">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                    class="w-full h-full object-cover" />
+                {% endif %}
+            </div>
+
+            <div class="flex-1 min-w-[150px]">
+                <h4 class="text-sm mb-1 text-white">{{ item.product.name }}</h4>
+                <p class="text-xs text-neutral-400">₹{{ item.product.price }} each</p>
+            </div>
+
+            <form method="post" action="{% url 'update_cart_quantity' item.id %}" class="flex items-center gap-2">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}"
+                    class="field w-16 text-center py-1 text-white" />
+                <button type="submit"
+                    class="text-xs uppercase tracking-widest underline text-neutral-300 hover:text-gold">Update</button>
+            </form>
+
+            <p class="text-sm w-24 text-right text-white">₹{{ item.total_price }}</p>
+
+            <a href="{% url 'remove_from_cart' item.id %}"
+                class="text-neutral-500 hover:text-red-500 text-xs uppercase tracking-widest">Remove</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="flex flex-wrap justify-between items-center gap-6 mt-12 pt-6 border-t border-neutral-800">
+        <p class="font-serif text-xl text-white">Total: ₹{{ cart.total_price }}</p>
+        <a href="{% url 'checkout' %}"
+            class="border border-gold text-gold px-10 py-4 text-xs uppercase tracking-widest hover:bg-gold hover:text-neutral-900 transition">
+            Proceed to Checkout
+        </a>
+    </div>
+    {% else %}
+    <p class="text-center text-neutral-400 mb-8">Your cart is empty.</p>
+    <div class="text-center">
+        <a href="{% url 'home' %}"
+            class="inline-block border border-gold text-gold px-10 py-4 text-xs uppercase tracking-widest hover:bg-gold hover:text-neutral-900 transition">
+            Continue Shopping
+        </a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

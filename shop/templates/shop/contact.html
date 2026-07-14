@@ -1,0 +1,48 @@
+{% extends "shop/base.html" %}
+{% block title %}Contact | Om Jewellery{% endblock %}
+
+{% block extra_head %}
+<style>
+    .field {
+        color: #fff;
+        border-bottom-color: #525252;
+    }
+
+    .field::placeholder {
+        color: #737373;
+    }
+
+    .field:focus {
+        border-bottom-color: #c9a24b !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-6 py-20 bg-neutral-950">
+    <h1 class="font-serif text-3xl text-center mb-10 text-white">Get in Touch</h1>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="flex flex-col gap-1">
+            <label class="text-xs uppercase text-neutral-400">Name</label>
+            {{ form.name }}
+        </div>
+        <div class="flex flex-col gap-1">
+            <label class="text-xs uppercase text-neutral-400">Email</label>
+            {{ form.email }}
+        </div>
+        <div class="flex flex-col gap-1">
+            <label class="text-xs uppercase text-neutral-400">Subject</label>
+            {{ form.subject }}
+        </div>
+        <div class="flex flex-col gap-1">
+            <label class="text-xs uppercase text-neutral-400">Message</label>
+            {{ form.message }}
+        </div>
+        <button type="submit"
+            class="w-full py-4 border border-gold text-gold text-xs uppercase tracking-widest hover:bg-gold hover:text-neutral-900 transition">
+            Send Message
+        </button>
+    </form>
+</section>
+{% endblock %}

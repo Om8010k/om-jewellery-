@@ -1,0 +1,8 @@
+﻿.env
+jwvenv/
+__pycache__/
+*.pyc
+media/
+db.sqlite3
+*.log
+.vscode/

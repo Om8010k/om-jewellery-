@@ -1,0 +1,138 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }} | Om Jewellery{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-6 md:px-16 py-16 grid grid-cols-1 md:grid-cols-2 gap-16 bg-neutral-950">
+
+    <div class="aspect-square bg-neutral-800 overflow-hidden rounded">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+        {% else %}
+        <div class="w-full h-full flex items-center justify-center text-neutral-600">
+            No Image
+        </div>
+        {% endif %}
+    </div>
+
+    <div>
+
+        <p class="text-xs uppercase tracking-widest text-neutral-400 mb-2">
+            {{ product.category.name }}
+        </p>
+
+        <h1 class="font-serif text-3xl mb-4 text-white">
+            {{ product.name }}
+        </h1>
+
+        <p class="text-xl text-gold mb-6">
+            ₹{{ product.price }}
+        </p>
+
+        <p class="text-neutral-400 leading-relaxed mb-8">
+            {{ product.description }}
+        </p>
+
+        {% if product.stock > 0 %}
+        <p class="text-green-500 text-sm mb-6">
+            In Stock ({{ product.stock }} Available)
+        </p>
+
+        {% if user.is_authenticated %}
+
+        <div class="flex gap-4">
+
+            <!-- Add To Cart -->
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button
+                    class="border border-gold text-gold px-10 py-4 uppercase tracking-widest hover:bg-gold hover:text-black transition">
+                    Add To Cart
+                </button>
+            </form>
+
+            <!-- Wishlist -->
+            <form method="POST" action="{% url 'toggle_wishlist' product.id %}">
+                {% csrf_token %}
+
+                {% if product.id in wishlist_product_ids %}
+                <button
+                    class="border border-red-500 text-red-500 px-6 py-4 hover:bg-red-500 hover:text-white transition">
+                    ❤️ Remove
+                </button>
+                {% else %}
+                <button class="border border-white text-white px-6 py-4 hover:bg-white hover:text-black transition">
+                    🤍 Wishlist
+                </button>
+                {% endif %}
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <a href="{% url 'login' %}?next={% url 'product_detail' product.id %}"
+            class="inline-block border border-gold text-gold px-10 py-4 uppercase tracking-widest hover:bg-gold hover:text-black transition">
+            Login to Purchase
+        </a>
+
+        {% endif %}
+
+        {% else %}
+
+        <p class="text-red-500 uppercase">
+            Out of Stock
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+{% if related_products %}
+
+<section class="max-w-6xl mx-auto px-6 md:px-16 py-16 border-t border-neutral-800 bg-neutral-950">
+
+    <h2 class="font-serif text-2xl text-center text-white mb-10">
+        You May Also Love
+    </h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+        {% for related in related_products %}
+
+        <div class="text-center">
+
+            <a href="{% url 'product_detail' related.id %}">
+
+                <div class="aspect-square bg-neutral-800 rounded overflow-hidden">
+
+                    {% if related.image %}
+                    <img src="{{ related.image.url }}"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    {% endif %}
+
+                </div>
+
+            </a>
+
+            <p class="text-white mt-3">
+                {{ related.name }}
+            </p>
+
+            <p class="text-gold">
+                ₹{{ related.price }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+{% endblock %}
