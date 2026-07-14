@@ -170,3 +170,42 @@ _Add screenshots here: homepage, product detail, cart, checkout, order confirmat
 ## License
 
 This project was built for educational and portfolio purposes.
+
+
+## 📸 Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Collections
+![Collections](screenshots/collections.png)
+
+### Product Detail
+![Product Detail](screenshots/product-detail.png)
+
+### Cart
+![Cart](screenshots/cart.png)
+
+### Checkout
+![Checkout](screenshots/checkout.png)
+
+### Order Confirmation
+![Order Confirmation](screenshots/order-confirmation.png)
+
+### Wishlist
+![Wishlist](screenshots/wishlist.png)
+
+### Login
+![Login](screenshots/login.png)
+
+### Sign Up
+![Sign Up](screenshots/signup.png)
+
+### Contact
+![Contact](screenshots/contact.png)
+
+### Django Admin – Orders List
+![Admin Orders List](screenshots/admin-orders-list.png)
+
+### Django Admin – Order Detail
+![Admin Order Detail](screenshots/admin-order-detail.png)
